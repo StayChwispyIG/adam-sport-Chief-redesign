@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Giveaways | Adam's Sport Chief</title>
+    <meta name="description" content="Gear giveaways for riders. No purchase necessary." />
+    <!-- preview only: keeps this copy out of Google while the current site is live -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#141414" />
+    <link rel="icon" href="assets/img/icon.png" />
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body data-page="giveaways">
+    <div id="app"></div>
+    <noscript
+      ><p>This site needs JavaScript. The calendar is also at <a href="https://teamup.com/ksit1tbasszz1rc1t7">teamup.com</a>.</p></noscript
+    >
+    <template id="desktop">
+      <header class="top">
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a>
+        <nav aria-label="Main">
+          <a href="events.html">Events</a><a class="btn tan" href="https://tally.so/r/Z9aWoB">Add an event</a
+          ><button class="mb" onClick="{{ openMenu }}" aria-haspopup="dialog">
+            <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3.5 11 9 18M8.5 3.5l9 14.500M17 4l5.500 7"></path></svg>Menu
+          </button>
+        </nav>
+      </header>
+      <main>
+        <section class="gv-head">
+          <h1>Giveaways, passed on to riders</h1>
+          <p>Nothing is open to enter today. Two are on the way.</p>
+        </section>
+        <section class="gv">
+          <article class="gv-a">
+            <img src="assets/img/hjc.png" alt="Matte black HJC C71 helmet" />
+            <div>
+              <p class="when">Coming in 2027</p>
+              <h2>HJC C71 helmet and two $50 gift cards</h2>
+              <p>
+                A new HJC C71 in matte black, size XL, with a $50 gas card and a $50 Cycle Gear card. In collaboration with Law Tigers. No
+                purchase necessary.
+              </p>
+              <a class="btn dark" href="https://adamssportchief.com/pages/hjc-c71-giveaway">Read the details</a>
+            </div>
+          </article>
+          <article class="gv-b">
+            <img src="assets/img/caps.jpg" alt="Valve stem caps in red, yellow, green and orange" />
+            <div>
+              <p class="when">Back in summer 2027</p>
+              <h2>Double Tap valve caps</h2>
+              <p>Free caps machined from real .40-cal shells, in more than 30 colors. No likes, no follows, no entry form.</p>
+              <a class="btn tan" href="https://adamssportchief.com/pages/double-tap-caps">Read the details</a>
+            </div>
+          </article>
+        </section>
+        <section class="gv-past">
+          <h2>Past giveaways</h2>
+          <p><b>$250 Biltwell gift card</b><span>Closed December 9, 2026</span></p>
+        </section>
+      </main>
+      <section class="add">
+        <h2>Hosting a ride? Put it on the calendar.</h2>
+        <div>
+          <p>
+            Send a link to your post or a photo of the flyer. All riders must be welcome, and every submission is reviewed before it goes
+            up.
+          </p>
+          <a class="btn dark" href="https://tally.so/r/Z9aWoB">Add an event</a>
+        </div>
+      </section>
+      <footer>
+        <img src="assets/img/logo.png" alt="Adams Sport Chief" />
+        <nav aria-label="Footer">
+          <a href="events.html">Events</a><a href="build.html">The build</a><a href="giveaways.html">Giveaways</a>
+        </nav>
+        <nav aria-label="Social">
+          <a href="https://www.instagram.com/adamssportchief/">Instagram</a><a href="https://www.facebook.com/61597069234727">Facebook</a>
+        </nav>
+        <nav aria-label="Legal">
+          <a href="https://adamssportchief.com/policies/privacy-policy">Privacy</a
+          ><a href="https://adamssportchief.com/policies/terms-of-service">Terms</a
+          ><a href="https://chwispystudio.com">Website by Chwispy Studio</a>
+        </nav>
+      </footer>
+      <section class="pf" ref="{{ playRef }}" aria-label="Play with the site">
+        <h2>Don't touch these</h2>
+        <div class="pf-r">
+          <button type="button" class="pf-b k1" aria-label="Turbo, run a rainbow across the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 9a11 11 0 1 0 11 11V6h5"></path>
+              <path d="M20 15a5 5 0 1 0 5 5"></path>
+              <path d="M4 7h7M2 13h5"></path></svg
+            ><span>Turbo</span></button
+          ><button type="button" class="pf-b k2" aria-label="Hammer, break the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M18 17 34 33"></path>
+              <path d="M5 17 17 5l8 8-12 12z"></path>
+              <path d="m25 13 5-1"></path></svg
+            ><span>Hammer</span></button
+          ><button type="button" class="pf-b k3" aria-label="Gravity, make everything fall">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 3v14m-6-6 6 6 6-6"></path>
+              <path d="M8 25h11v10H8zM24 27l9-2 2 9-9 2z"></path></svg
+            ><span>Gravity</span></button
+          ><button type="button" class="pf-b k4" aria-label="Runaway, make the buttons dodge you">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="17" y="12" width="20" height="14" rx="7"></rect>
+              <path d="M3 14h8M6 20h5M3 26h8M23 26l-3 8M31 26l3 8"></path></svg
+            ><span>Runaway</span>
+          </button>
+        </div>
+      </section>
+      <sc-if value="{{ menuOpen }}"
+        ><div class="mg" ref="{{ menuRef }}" role="dialog" aria-modal="true" aria-label="Menu">
+          <div class="mg-top">
+            <a href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a
+            ><button class="mb mg-x" onClick="{{ shutMenu }}">
+              <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M5 3.500l16 15M21 3.500l-16 15"></path></svg>Close
+            </button>
+          </div>
+          <div class="mg-s mg-s1">
+            <div class="mg-gl mg-art"><canvas aria-hidden="true"></canvas></div>
+            <a class="mg-c" href="events.html"
+              ><b>{{ soonCount }} events coming up</b
+              ><sc-for list="{{ soon }}" as="n"
+                ><span class="r"><time>{{ n.when }}</time>{{ n.t }}</span></sc-for
+              ></a
+            >
+          </div>
+          <div class="mg-s mg-s2" style="display: none">
+            <div class="mg-bk mg-art"><img src="assets/img/art.webp" alt="" /></div>
+            <a class="mg-c" href="build.html"><b>2024 Indian Sport Chief ICON</b><span>All 18 parts, with who makes them</span></a>
+          </div>
+          <div class="mg-s mg-s3 mg-dk" style="display: none">
+            <div class="mg-pl"></div>
+            <div class="mg-hl mg-art"><img src="assets/img/hjc.png" alt="" /></div>
+            <a class="mg-c" href="giveaways.html"><b>Next up: an HJC C71 helmet</b><span>Opens in 2027 with Law Tigers</span></a>
+          </div>
+          <div class="mg-s mg-s4 mg-dk" style="display: none">
+            <div class="mg-ph">
+              <span class="a mg-art"><img src="assets/img/engine.jpg" alt="" /></span
+              ><span class="b mg-art"><img src="assets/img/shock.jpg" alt="" /></span
+              ><span class="c mg-art"><img src="assets/img/rotor.jpg" alt="" /></span>
+            </div>
+            <a class="mg-c" href="https://www.instagram.com/adamssportchief/"
+              ><b>@adamssportchief</b><span>Follow the rides and the build</span></a
+            >
+          </div>
+          <nav class="mg-list" aria-label="All pages">
+            <a class="mg-n" href="events.html" style="font-stretch: 125%"><span>Events</span></a
+            ><a class="mg-n" href="build.html"><span>The build</span></a
+            ><a class="mg-n" href="giveaways.html"><span>Giveaways</span></a
+            ><a class="mg-n" href="https://www.instagram.com/adamssportchief/"><span>Instagram</span></a>
+          </nav>
+          <div class="mg-foot">
+            <a class="mg-add mg-up" href="https://tally.so/r/Z9aWoB">Add an event</a
+            ><a class="mg-up" href="https://www.facebook.com/61597069234727">Facebook</a
+            ><a class="mg-st mg-up" href="https://chwispystudio.com">Website by Chwispy Studio</a>
+          </div>
+        </div></sc-if
+      >
+    </template>
+    <template id="phone">
+      <header class="top">
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a
+        ><button class="mb" onClick="{{ openMenu }}" aria-haspopup="dialog">
+          <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3.5 11 9 18M8.5 3.5l9 14.500M17 4l5.500 7"></path></svg>Menu
+        </button>
+      </header>
+      <main>
+        <section class="gv-head">
+          <h1>Giveaways, passed on to riders</h1>
+          <p>Nothing is open to enter today. Two are on the way.</p>
+        </section>
+        <section class="gv">
+          <article class="gv-a">
+            <img src="assets/img/hjc.png" alt="Matte black HJC C71 helmet" />
+            <div>
+              <p class="when">Coming in 2027</p>
+              <h2>HJC C71 helmet and two $50 gift cards</h2>
+              <p>
+                A new HJC C71 in matte black, size XL, with a $50 gas card and a $50 Cycle Gear card. In collaboration with Law Tigers. No
+                purchase necessary.
+              </p>
+              <a class="btn dark" href="https://adamssportchief.com/pages/hjc-c71-giveaway">Read the details</a>
+            </div>
+          </article>
+          <article class="gv-b">
+            <img src="assets/img/caps.jpg" alt="Valve stem caps in red, yellow, green and orange" />
+            <div>
+              <p class="when">Back in summer 2027</p>
+              <h2>Double Tap valve caps</h2>
+              <p>Free caps machined from real .40-cal shells, in more than 30 colors. No likes, no follows, no entry form.</p>
+              <a class="btn tan" href="https://adamssportchief.com/pages/double-tap-caps">Read the details</a>
+            </div>
+          </article>
+        </section>
+        <section class="gv-past">
+          <h2>Past giveaways</h2>
+          <p><b>$250 Biltwell gift card</b><span>Closed December 9, 2026</span></p>
+        </section>
+      </main>
+      <section class="add">
+        <h2>Hosting a ride? Put it on the calendar.</h2>
+        <div>
+          <p>
+            Send a link to your post or a photo of the flyer. All riders must be welcome, and every submission is reviewed before it goes
+            up.
+          </p>
+          <a class="btn dark" href="https://tally.so/r/Z9aWoB">Add an event</a>
+        </div>
+      </section>
+      <footer>
+        <img src="assets/img/logo.png" alt="Adams Sport Chief" />
+        <nav aria-label="Footer">
+          <a href="events.html">Events</a><a href="build.html">The build</a><a href="giveaways.html">Giveaways</a>
+        </nav>
+        <nav aria-label="Social">
+          <a href="https://www.instagram.com/adamssportchief/">Instagram</a><a href="https://www.facebook.com/61597069234727">Facebook</a>
+        </nav>
+        <nav aria-label="Legal">
+          <a href="https://adamssportchief.com/policies/privacy-policy">Privacy</a
+          ><a href="https://adamssportchief.com/policies/terms-of-service">Terms</a
+          ><a href="https://chwispystudio.com">Website by Chwispy Studio</a>
+        </nav>
+      </footer>
+      <section class="pf" ref="{{ playRef }}" aria-label="Play with the site">
+        <h2>Don't touch these</h2>
+        <div class="pf-r">
+          <button type="button" class="pf-b k1" aria-label="Turbo, run a rainbow across the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 9a11 11 0 1 0 11 11V6h5"></path>
+              <path d="M20 15a5 5 0 1 0 5 5"></path>
+              <path d="M4 7h7M2 13h5"></path></svg
+            ><span>Turbo</span></button
+          ><button type="button" class="pf-b k2" aria-label="Hammer, break the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M18 17 34 33"></path>
+              <path d="M5 17 17 5l8 8-12 12z"></path>
+              <path d="m25 13 5-1"></path></svg
+            ><span>Hammer</span></button
+          ><button type="button" class="pf-b k3" aria-label="Gravity, make everything fall">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 3v14m-6-6 6 6 6-6"></path>
+              <path d="M8 25h11v10H8zM24 27l9-2 2 9-9 2z"></path></svg
+            ><span>Gravity</span></button
+          ><button type="button" class="pf-b k4" aria-label="Runaway, make the buttons dodge you">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="17" y="12" width="20" height="14" rx="7"></rect>
+              <path d="M3 14h8M6 20h5M3 26h8M23 26l-3 8M31 26l3 8"></path></svg
+            ><span>Runaway</span>
+          </button>
+        </div>
+      </section>
+      <sc-if value="{{ menuOpen }}"
+        ><div class="mg" ref="{{ menuRef }}" role="dialog" aria-modal="true" aria-label="Menu">
+          <div class="mg-top">
+            <a href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a
+            ><button class="mb mg-x" onClick="{{ shutMenu }}">
+              <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M5 3.500l16 15M21 3.500l-16 15"></path></svg>Close
+            </button>
+          </div>
+          <div class="mg-s mg-s1">
+            <div class="mg-gl mg-art"><canvas aria-hidden="true"></canvas></div>
+            <a class="mg-c" href="events.html"
+              ><b>{{ soonCount }} events coming up</b
+              ><sc-for list="{{ soon }}" as="n"
+                ><span class="r"><time>{{ n.when }}</time>{{ n.t }}</span></sc-for
+              ></a
+            >
+          </div>
+          <div class="mg-s mg-s2" style="display: none">
+            <div class="mg-bk mg-art"><img src="assets/img/art.webp" alt="" /></div>
+            <a class="mg-c" href="build.html"><b>2024 Indian Sport Chief ICON</b><span>All 18 parts, with who makes them</span></a>
+          </div>
+          <div class="mg-s mg-s3 mg-dk" style="display: none">
+            <div class="mg-pl"></div>
+            <div class="mg-hl mg-art"><img src="assets/img/hjc.png" alt="" /></div>
+            <a class="mg-c" href="giveaways.html"><b>Next up: an HJC C71 helmet</b><span>Opens in 2027 with Law Tigers</span></a>
+          </div>
+          <div class="mg-s mg-s4 mg-dk" style="display: none">
+            <div class="mg-ph">
+              <span class="a mg-art"><img src="assets/img/engine.jpg" alt="" /></span
+              ><span class="b mg-art"><img src="assets/img/shock.jpg" alt="" /></span
+              ><span class="c mg-art"><img src="assets/img/rotor.jpg" alt="" /></span>
+            </div>
+            <a class="mg-c" href="https://www.instagram.com/adamssportchief/"
+              ><b>@adamssportchief</b><span>Follow the rides and the build</span></a
+            >
+          </div>
+          <nav class="mg-list" aria-label="All pages">
+            <a class="mg-n" href="events.html" style="font-stretch: 125%"><span>Events</span></a
+            ><a class="mg-n" href="build.html"><span>The build</span></a
+            ><a class="mg-n" href="giveaways.html"><span>Giveaways</span></a
+            ><a class="mg-n" href="https://www.instagram.com/adamssportchief/"><span>Instagram</span></a>
+          </nav>
+          <div class="mg-foot">
+            <a class="mg-add mg-up" href="https://tally.so/r/Z9aWoB">Add an event</a
+            ><a class="mg-up" href="https://www.facebook.com/61597069234727">Facebook</a
+            ><a class="mg-st mg-up" href="https://chwispystudio.com">Website by Chwispy Studio</a>
+          </div>
+        </div></sc-if
+      >
+    </template>
+  </body>
+</html>

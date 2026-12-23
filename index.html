@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Adam's Sport Chief</title>
+    <meta name="description" content="SoCal group rides, bike nights, shows and swap meets on one free calendar kept by Adam." />
+    <!-- preview only: keeps this copy out of Google while the current site is live -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#d3aa79" />
+    <link rel="icon" href="assets/img/icon.png" />
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body data-page="index">
+    <div id="app"></div>
+    <noscript
+      ><p>This site needs JavaScript. The calendar is also at <a href="https://teamup.com/ksit1tbasszz1rc1t7">teamup.com</a>.</p></noscript
+    >
+    <template id="desktop">
+      <header class="top lt">
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a>
+        <nav aria-label="Main">
+          <a href="events.html">Events</a><a class="btn dark" href="https://tally.so/r/Z9aWoB">Add an event</a
+          ><button class="mb" onClick="{{ openMenu }}" aria-haspopup="dialog">
+            <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3.5 11 9 18M8.5 3.5l9 14.500M17 4l5.500 7"></path></svg>Menu
+          </button>
+        </nav>
+      </header>
+      <main>
+        <section class="hx">
+          <div class="hx-say">
+            <h1>Find your<br />next ride</h1>
+            <p>Group rides, bike nights, shows and swap meets across Southern California, on one free calendar kept by Adam.</p>
+            <div class="hx-go">
+              <a class="btn dark" href="events.html">Open the calendar</a><a class="tx" href="build.html">See the bike</a>
+            </div>
+          </div>
+          <div class="hx-art">
+            <img
+              class="hx-bike"
+              src="assets/img/art.webp"
+              alt="Adam's black and gold Indian Sport Chief in front of the Southern California hills"
+            />
+            <div class="hx-find">
+              <label
+                ><input
+                  type="search"
+                  aria-label="Search events"
+                  placeholder="Event, club or city"
+                  value="{{ q }}"
+                  onChange="{{ setQ }}" /><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                  <path d="M15.5 15.5 21 21"></path></svg></label
+              ><sc-if value="{{ typed }}"
+                ><div class="hx-hits">
+                  <sc-for list="{{ hits }}" as="e"
+                    ><button class="ev" onClick="{{ e.open }}">
+                      <time>{{ e.time }}</time><b>{{ e.t }}</b><small>{{ e.city }}</small>
+                    </button></sc-for
+                  ><sc-if value="{{ noHits }}"><p>No events match that search.</p></sc-if
+                  ><sc-if value="{{ moreHits }}"><a href="{{ allHits }}">{{ moreHits }}</a></sc-if>
+                </div></sc-if
+              >
+            </div>
+            <button class="hx-day" onClick="{{ up.open }}" aria-label="{{ today.label }}">
+              <b>{{ today.n }}</b><span>{{ today.m }}</span></button
+            ><button class="hx-card" onClick="{{ up.open }}">
+              <span>{{ up.time }}</span><b>{{ up.t }}</b><i>{{ up.kind }}</i><sc-if value="{{ up.more }}"><em>{{ up.more }}</em></sc-if>
+            </button>
+          </div>
+          <a class="hx-ask" href="https://www.instagram.com/adamssportchief/"
+            ><img src="assets/img/icon.png" alt="" /><span>Got a question?<b>Message Adam on Instagram</b></span></a
+          >
+        </section>
+        <section class="board">
+          <div class="board-bar">
+            <h2>{{ range }}</h2>
+            <div class="steps">
+              <button onClick="{{ prev }}" disabled="{{ noPrev }}" aria-label="Previous seven days">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"></path></svg></button
+              ><button onClick="{{ next }}" disabled="{{ noNext }}" aria-label="Next seven days">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg>
+              </button>
+            </div>
+            <a class="sponsor" href="https://lawtigers.com/contact-us/"
+              ><span>Calendar sponsored by</span><img src="assets/img/lawtigers.png" alt="Law Tigers motorcycle lawyers"
+            /></a>
+          </div>
+          <div class="week">
+            <sc-for list="{{ days }}" as="d"
+              ><div class="day {{ d.st }}">
+                <a class="day-n" href="events.html" style="text-decoration: none"><b>{{ d.n }}</b><span>{{ d.wd }}</span></a
+                ><sc-for list="{{ d.ev }}" as="e"
+                  ><button class="ev" onClick="{{ e.open }}">
+                    <time>{{ e.time }}</time><b>{{ e.t }}</b><small>{{ e.city }}</small>
+                  </button></sc-for
+                ><sc-if value="{{ d.more }}"><a class="more" href="events.html">{{ d.more }}</a></sc-if
+                ><sc-if value="{{ d.none }}"><p class="none">Nothing listed</p></sc-if>
+              </div></sc-for
+            >
+          </div>
+        </section>
+        <section class="near">
+          <div class="near-say">
+            <h2>Where are you riding from?</h2>
+            <p>Spin the globe and tap it to fly to the rides, or pick a county.</p>
+            <div class="counties">
+              <button class="{{ cb.LosAngeles }}" onClick="{{ pick.LosAngeles }}">Los Angeles<span>{{ count.LosAngeles }}</span></button
+              ><button class="{{ cb.Orange }}" onClick="{{ pick.Orange }}">Orange<span>{{ count.Orange }}</span></button
+              ><button class="{{ cb.SanDiego }}" onClick="{{ pick.SanDiego }}">San Diego<span>{{ count.SanDiego }}</span></button
+              ><button class="{{ cb.Riverside }}" onClick="{{ pick.Riverside }}">Riverside<span>{{ count.Riverside }}</span></button
+              ><button class="{{ cb.SanBernardino }}" onClick="{{ pick.SanBernardino }}">
+                San Bernardino<span>{{ count.SanBernardino }}</span></button
+              ><button class="{{ cb.Ventura }}" onClick="{{ pick.Ventura }}">Ventura<span>{{ count.Ventura }}</span></button
+              ><button class="{{ cb.Imperial }}" onClick="{{ pick.Imperial }}">Imperial<span>{{ count.Imperial }}</span></button>
+            </div>
+          </div>
+          <div class="near-map">
+            <div class="gw">
+              <canvas
+                class="gc"
+                ref="{{ globeRef }}"
+                role="img"
+                aria-label="Spinning globe with event markers across Southern California. The county controls on this page show the same events."
+              ></canvas
+              ><button class="gb" onClick="{{ globeGo }}">{{ globeSay }}</button>
+            </div>
+          </div>
+          <div class="near-list">
+            <h3>Next up in {{ nearName }}</h3>
+            <div class="nlist">
+              <sc-for list="{{ nearEv }}" as="e"
+                ><button class="ev nl" onClick="{{ e.open }}">
+                  <time>{{ e.time }}</time><b>{{ e.t }}</b><small>{{ e.city }}</small>
+                </button></sc-for
+              >
+            </div>
+            <a class="btn dark" href="events.html">See every event</a>
+          </div>
+        </section>
+        <section class="bike">
+          <div class="bike-say">
+            <h2>The Sport Chief</h2>
+            <p>
+              Adam's 2024 Indian Sport Chief ICON, set up for canyon rides and the long haul. All 18 parts are listed with who makes them.
+            </p>
+            <a class="btn tan" href="build.html">See the build</a>
+          </div>
+          <div class="strip">
+            <figure>
+              <img src="assets/img/engine.jpg" alt="Thunderstroke engine with a clear cam cover and gold floorboards" />
+              <figcaption>Barnstorm clear cam cover</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/rotor.jpg" alt="Front wheel with gold fork leg, brake rotor and gold bolts" />
+              <figcaption>Lyndall 13-inch front rotor</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/shock.jpg" alt="Gold Big Bear Performance shock reservoir" />
+              <figcaption>Big Bear piggyback shocks</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/tank.jpg" alt="Forged carbon tank console with gold flake" />
+              <figcaption>Freedom Forge carbon, gold flake</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="prize">
+          <img src="assets/img/hjc.png" alt="Matte black HJC C71 full-face helmet" />
+          <div>
+            <h2>Next giveaway: an HJC C71 helmet</h2>
+            <p>
+              Matte black, size XL, plus a $50 gas card and a $50 Cycle Gear card. It opens in 2027 with Law Tigers. No purchase necessary.
+            </p>
+            <a class="btn bone" href="giveaways.html">See the giveaways</a>
+          </div>
+        </section>
+        <section class="friends">
+          <h2>Riding with</h2>
+          <a href="https://lawtigers.com/contact-us/"
+            ><span class="pic"><img src="assets/img/lawtigers.png" alt="" /></span
+            ><span><b>Law Tigers</b>America's motorcycle accident lawyers, and the sponsor of this calendar.</span><i>Contact a rep</i></a
+          ><a href="https://www.instagram.com/ca_motorcycle_community/"
+            ><span class="pic"><img src="assets/img/cmc.jpg" alt="" /></span
+            ><span><b>California Motorcycle Community</b>Events, rides and riders from across the state.</span><i>Follow on Instagram</i></a
+          ><a href="https://rippin.app/"
+            ><span class="pic wide"><img src="assets/img/rippin.jpg" alt="" /></span
+            ><span
+              ><b>Rippin' app</b>Claim turf, collect poker cards at real stops and spend your points on gear. Free on iPhone and
+              Android.</span
+            ><i>Get the app</i></a
+          >
+        </section>
+      </main>
+      <section class="add">
+        <h2>Hosting a ride? Put it on the calendar.</h2>
+        <div>
+          <p>
+            Send a link to your post or a photo of the flyer. All riders must be welcome, and every submission is reviewed before it goes
+            up.
+          </p>
+          <a class="btn dark" href="https://tally.so/r/Z9aWoB">Add an event</a>
+        </div>
+      </section>
+      <footer>
+        <img src="assets/img/logo.png" alt="Adams Sport Chief" />
+        <nav aria-label="Footer">
+          <a href="events.html">Events</a><a href="build.html">The build</a><a href="giveaways.html">Giveaways</a>
+        </nav>
+        <nav aria-label="Social">
+          <a href="https://www.instagram.com/adamssportchief/">Instagram</a><a href="https://www.facebook.com/61597069234727">Facebook</a>
+        </nav>
+        <nav aria-label="Legal">
+          <a href="https://adamssportchief.com/policies/privacy-policy">Privacy</a
+          ><a href="https://adamssportchief.com/policies/terms-of-service">Terms</a
+          ><a href="https://chwispystudio.com">Website by Chwispy Studio</a>
+        </nav>
+      </footer>
+      <section class="pf" ref="{{ playRef }}" aria-label="Play with the site">
+        <h2>Don't touch these</h2>
+        <div class="pf-r">
+          <button type="button" class="pf-b k1" aria-label="Turbo, run a rainbow across the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 9a11 11 0 1 0 11 11V6h5"></path>
+              <path d="M20 15a5 5 0 1 0 5 5"></path>
+              <path d="M4 7h7M2 13h5"></path></svg
+            ><span>Turbo</span></button
+          ><button type="button" class="pf-b k2" aria-label="Hammer, break the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M18 17 34 33"></path>
+              <path d="M5 17 17 5l8 8-12 12z"></path>
+              <path d="m25 13 5-1"></path></svg
+            ><span>Hammer</span></button
+          ><button type="button" class="pf-b k3" aria-label="Gravity, make everything fall">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 3v14m-6-6 6 6 6-6"></path>
+              <path d="M8 25h11v10H8zM24 27l9-2 2 9-9 2z"></path></svg
+            ><span>Gravity</span></button
+          ><button type="button" class="pf-b k4" aria-label="Runaway, make the buttons dodge you">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="17" y="12" width="20" height="14" rx="7"></rect>
+              <path d="M3 14h8M6 20h5M3 26h8M23 26l-3 8M31 26l3 8"></path></svg
+            ><span>Runaway</span>
+          </button>
+        </div>
+      </section>
+      <sc-if value="{{ ev }}"
+        ><div class="shade">
+          <aside class="sheet" aria-label="Event details">
+            <div class="dl">
+              <button class="x" onClick="{{ close }}" aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"></path></svg>
+              </button>
+              <h2>{{ ev.t }}</h2>
+              <dl>
+                <div>
+                  <dt>Date</dt>
+                  <dd>{{ ev.date }}</dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd>{{ ev.when }}</dd>
+                </div>
+                <div>
+                  <dt>Where</dt>
+                  <dd>{{ ev.a }}</dd>
+                </div>
+                <div>
+                  <dt>Type</dt>
+                  <dd>{{ ev.kind }}</dd>
+                </div>
+              </dl>
+              <p class="note">Check with the organizer that it's still on before you ride out.</p>
+              <div class="acts">
+                <a class="btn dark" href="{{ ev.link }}">{{ ev.linkText }}</a><a class="btn line" href="{{ ev.dir }}">Get directions</a
+                ><a class="btn line" href="{{ ev.gcal }}">Save to Google Calendar</a>
+              </div>
+            </div>
+          </aside>
+        </div></sc-if
+      ><sc-if value="{{ menuOpen }}"
+        ><div class="mg" ref="{{ menuRef }}" role="dialog" aria-modal="true" aria-label="Menu">
+          <div class="mg-top">
+            <a href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a
+            ><button class="mb mg-x" onClick="{{ shutMenu }}">
+              <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M5 3.500l16 15M21 3.500l-16 15"></path></svg>Close
+            </button>
+          </div>
+          <div class="mg-s mg-s1">
+            <div class="mg-gl mg-art"><canvas aria-hidden="true"></canvas></div>
+            <a class="mg-c" href="events.html"
+              ><b>{{ soonCount }} events coming up</b
+              ><sc-for list="{{ soon }}" as="n"
+                ><span class="r"><time>{{ n.when }}</time>{{ n.t }}</span></sc-for
+              ></a
+            >
+          </div>
+          <div class="mg-s mg-s2" style="display: none">
+            <div class="mg-bk mg-art"><img src="assets/img/art.webp" alt="" /></div>
+            <a class="mg-c" href="build.html"><b>2024 Indian Sport Chief ICON</b><span>All 18 parts, with who makes them</span></a>
+          </div>
+          <div class="mg-s mg-s3 mg-dk" style="display: none">
+            <div class="mg-pl"></div>
+            <div class="mg-hl mg-art"><img src="assets/img/hjc.png" alt="" /></div>
+            <a class="mg-c" href="giveaways.html"><b>Next up: an HJC C71 helmet</b><span>Opens in 2027 with Law Tigers</span></a>
+          </div>
+          <div class="mg-s mg-s4 mg-dk" style="display: none">
+            <div class="mg-ph">
+              <span class="a mg-art"><img src="assets/img/engine.jpg" alt="" /></span
+              ><span class="b mg-art"><img src="assets/img/shock.jpg" alt="" /></span
+              ><span class="c mg-art"><img src="assets/img/rotor.jpg" alt="" /></span>
+            </div>
+            <a class="mg-c" href="https://www.instagram.com/adamssportchief/"
+              ><b>@adamssportchief</b><span>Follow the rides and the build</span></a
+            >
+          </div>
+          <nav class="mg-list" aria-label="All pages">
+            <a class="mg-n" href="events.html" style="font-stretch: 125%"><span>Events</span></a
+            ><a class="mg-n" href="build.html"><span>The build</span></a
+            ><a class="mg-n" href="giveaways.html"><span>Giveaways</span></a
+            ><a class="mg-n" href="https://www.instagram.com/adamssportchief/"><span>Instagram</span></a>
+          </nav>
+          <div class="mg-foot">
+            <a class="mg-add mg-up" href="https://tally.so/r/Z9aWoB">Add an event</a
+            ><a class="mg-up" href="https://www.facebook.com/61597069234727">Facebook</a
+            ><a class="mg-st mg-up" href="https://chwispystudio.com">Website by Chwispy Studio</a>
+          </div>
+        </div></sc-if
+      >
+    </template>
+    <template id="phone">
+      <header class="top lt">
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a
+        ><button class="mb" onClick="{{ openMenu }}" aria-haspopup="dialog">
+          <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3.5 11 9 18M8.5 3.5l9 14.500M17 4l5.500 7"></path></svg>Menu
+        </button>
+      </header>
+      <main>
+        <section class="hx">
+          <div class="hx-say">
+            <h1>Find your<br />next ride</h1>
+            <p>Group rides, bike nights, shows and swap meets across Southern California, on one free calendar kept by Adam.</p>
+            <div class="hx-go">
+              <a class="btn dark" href="events.html">Open the calendar</a><a class="tx" href="build.html">See the bike</a>
+            </div>
+          </div>
+          <div class="hx-art">
+            <div class="hx-find">
+              <label
+                ><input
+                  type="search"
+                  aria-label="Search events"
+                  placeholder="Event, club or city"
+                  value="{{ q }}"
+                  onChange="{{ setQ }}" /><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                  <path d="M15.5 15.5 21 21"></path></svg></label
+              ><sc-if value="{{ typed }}"
+                ><div class="hx-hits">
+                  <sc-for list="{{ hits }}" as="e"
+                    ><button class="ev" onClick="{{ e.open }}">
+                      <time>{{ e.time }}</time><b>{{ e.t }}</b><small>{{ e.city }}</small>
+                    </button></sc-for
+                  ><sc-if value="{{ noHits }}"><p>No events match that search.</p></sc-if
+                  ><sc-if value="{{ moreHits }}"><a href="{{ allHits }}">{{ moreHits }}</a></sc-if>
+                </div></sc-if
+              >
+            </div>
+            <img
+              class="hx-bike"
+              src="assets/img/art.webp"
+              alt="Adam's black and gold Indian Sport Chief in front of the Southern California hills"
+            /><button class="hx-card" onClick="{{ up.open }}">
+              <span>{{ up.time }}</span><b>{{ up.t }}</b><i>{{ up.kind }}</i><sc-if value="{{ up.more }}"><em>{{ up.more }}</em></sc-if>
+            </button>
+          </div>
+        </section>
+        <section class="board">
+          <div class="board-bar">
+            <h2>{{ range }}</h2>
+            <div class="steps">
+              <button onClick="{{ prev }}" disabled="{{ noPrev }}" aria-label="Previous seven days">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"></path></svg></button
+              ><button onClick="{{ next }}" disabled="{{ noNext }}" aria-label="Next seven days">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg>
+              </button>
+            </div>
+            <a class="sponsor" href="https://lawtigers.com/contact-us/"
+              ><span>Calendar sponsored by</span><img src="assets/img/lawtigers.png" alt="Law Tigers motorcycle lawyers"
+            /></a>
+          </div>
+          <div class="pw">
+            <sc-for list="{{ days }}" as="d"
+              ><button class="{{ d.st }}" onClick="{{ d.pick }}" aria-label="{{ d.label }}">
+                <span>{{ d.wd }}</span><b>{{ d.n }}</b>
+              </button></sc-for
+            >
+          </div>
+          <div class="pl">
+            <sc-for list="{{ dayEv }}" as="e"
+              ><button class="ev" onClick="{{ e.open }}">
+                <time>{{ e.time }}</time><b>{{ e.t }}</b><small>{{ e.city }}</small>
+              </button></sc-for
+            ><sc-if value="{{ dayNone }}"><p class="none">Nothing listed for this day yet.</p></sc-if>
+          </div>
+        </section>
+        <section class="near">
+          <div class="near-say">
+            <h2>Where are you riding from?</h2>
+            <p>Spin the globe and tap it to fly to the rides, or pick a county.</p>
+            <div class="counties">
+              <button class="{{ cb.LosAngeles }}" onClick="{{ pick.LosAngeles }}">Los Angeles<span>{{ count.LosAngeles }}</span></button
+              ><button class="{{ cb.Orange }}" onClick="{{ pick.Orange }}">Orange<span>{{ count.Orange }}</span></button
+              ><button class="{{ cb.SanDiego }}" onClick="{{ pick.SanDiego }}">San Diego<span>{{ count.SanDiego }}</span></button
+              ><button class="{{ cb.Riverside }}" onClick="{{ pick.Riverside }}">Riverside<span>{{ count.Riverside }}</span></button
+              ><button class="{{ cb.SanBernardino }}" onClick="{{ pick.SanBernardino }}">
+                San Bernardino<span>{{ count.SanBernardino }}</span></button
+              ><button class="{{ cb.Ventura }}" onClick="{{ pick.Ventura }}">Ventura<span>{{ count.Ventura }}</span></button
+              ><button class="{{ cb.Imperial }}" onClick="{{ pick.Imperial }}">Imperial<span>{{ count.Imperial }}</span></button>
+            </div>
+          </div>
+          <div class="near-map">
+            <div class="gw">
+              <canvas
+                class="gc"
+                ref="{{ globeRef }}"
+                role="img"
+                aria-label="Spinning globe with event markers across Southern California. The county controls on this page show the same events."
+              ></canvas
+              ><button class="gb" onClick="{{ globeGo }}">{{ globeSay }}</button>
+            </div>
+          </div>
+          <div class="near-list">
+            <h3>Next up in {{ nearName }}</h3>
+            <div class="nlist">
+              <sc-for list="{{ nearEv }}" as="e"
+                ><button class="ev nl" onClick="{{ e.open }}">
+                  <time>{{ e.time }}</time><b>{{ e.t }}</b><small>{{ e.city }}</small>
+                </button></sc-for
+              >
+            </div>
+            <a class="btn dark" href="events.html">See every event</a>
+          </div>
+        </section>
+        <section class="bike">
+          <div class="bike-say">
+            <h2>The Sport Chief</h2>
+            <p>
+              Adam's 2024 Indian Sport Chief ICON, set up for canyon rides and the long haul. All 18 parts are listed with who makes them.
+            </p>
+            <a class="btn tan" href="build.html">See the build</a>
+          </div>
+          <div class="strip">
+            <figure>
+              <img src="assets/img/engine.jpg" alt="Thunderstroke engine with a clear cam cover and gold floorboards" />
+              <figcaption>Barnstorm clear cam cover</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/rotor.jpg" alt="Front wheel with gold fork leg, brake rotor and gold bolts" />
+              <figcaption>Lyndall 13-inch front rotor</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/shock.jpg" alt="Gold Big Bear Performance shock reservoir" />
+              <figcaption>Big Bear piggyback shocks</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/tank.jpg" alt="Forged carbon tank console with gold flake" />
+              <figcaption>Freedom Forge carbon, gold flake</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="prize">
+          <img src="assets/img/hjc.png" alt="Matte black HJC C71 full-face helmet" />
+          <div>
+            <h2>Next giveaway: an HJC C71 helmet</h2>
+            <p>
+              Matte black, size XL, plus a $50 gas card and a $50 Cycle Gear card. It opens in 2027 with Law Tigers. No purchase necessary.
+            </p>
+            <a class="btn bone" href="giveaways.html">See the giveaways</a>
+          </div>
+        </section>
+        <section class="friends">
+          <h2>Riding with</h2>
+          <a href="https://lawtigers.com/contact-us/"
+            ><span class="pic"><img src="assets/img/lawtigers.png" alt="" /></span
+            ><span><b>Law Tigers</b>America's motorcycle accident lawyers, and the sponsor of this calendar.</span><i>Contact a rep</i></a
+          ><a href="https://www.instagram.com/ca_motorcycle_community/"
+            ><span class="pic"><img src="assets/img/cmc.jpg" alt="" /></span
+            ><span><b>California Motorcycle Community</b>Events, rides and riders from across the state.</span><i>Follow on Instagram</i></a
+          ><a href="https://rippin.app/"
+            ><span class="pic wide"><img src="assets/img/rippin.jpg" alt="" /></span
+            ><span
+              ><b>Rippin' app</b>Claim turf, collect poker cards at real stops and spend your points on gear. Free on iPhone and
+              Android.</span
+            ><i>Get the app</i></a
+          >
+        </section>
+      </main>
+      <section class="add">
+        <h2>Hosting a ride? Put it on the calendar.</h2>
+        <div>
+          <p>
+            Send a link to your post or a photo of the flyer. All riders must be welcome, and every submission is reviewed before it goes
+            up.
+          </p>
+          <a class="btn dark" href="https://tally.so/r/Z9aWoB">Add an event</a>
+        </div>
+      </section>
+      <footer>
+        <img src="assets/img/logo.png" alt="Adams Sport Chief" />
+        <nav aria-label="Footer">
+          <a href="events.html">Events</a><a href="build.html">The build</a><a href="giveaways.html">Giveaways</a>
+        </nav>
+        <nav aria-label="Social">
+          <a href="https://www.instagram.com/adamssportchief/">Instagram</a><a href="https://www.facebook.com/61597069234727">Facebook</a>
+        </nav>
+        <nav aria-label="Legal">
+          <a href="https://adamssportchief.com/policies/privacy-policy">Privacy</a
+          ><a href="https://adamssportchief.com/policies/terms-of-service">Terms</a
+          ><a href="https://chwispystudio.com">Website by Chwispy Studio</a>
+        </nav>
+      </footer>
+      <section class="pf" ref="{{ playRef }}" aria-label="Play with the site">
+        <h2>Don't touch these</h2>
+        <div class="pf-r">
+          <button type="button" class="pf-b k1" aria-label="Turbo, run a rainbow across the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 9a11 11 0 1 0 11 11V6h5"></path>
+              <path d="M20 15a5 5 0 1 0 5 5"></path>
+              <path d="M4 7h7M2 13h5"></path></svg
+            ><span>Turbo</span></button
+          ><button type="button" class="pf-b k2" aria-label="Hammer, break the site">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M18 17 34 33"></path>
+              <path d="M5 17 17 5l8 8-12 12z"></path>
+              <path d="m25 13 5-1"></path></svg
+            ><span>Hammer</span></button
+          ><button type="button" class="pf-b k3" aria-label="Gravity, make everything fall">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 3v14m-6-6 6 6 6-6"></path>
+              <path d="M8 25h11v10H8zM24 27l9-2 2 9-9 2z"></path></svg
+            ><span>Gravity</span></button
+          ><button type="button" class="pf-b k4" aria-label="Runaway, make the buttons dodge you">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="17" y="12" width="20" height="14" rx="7"></rect>
+              <path d="M3 14h8M6 20h5M3 26h8M23 26l-3 8M31 26l3 8"></path></svg
+            ><span>Runaway</span>
+          </button>
+        </div>
+      </section>
+      <sc-if value="{{ ev }}"
+        ><div class="shade">
+          <aside class="sheet" aria-label="Event details">
+            <div class="dl">
+              <button class="x" onClick="{{ close }}" aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"></path></svg>
+              </button>
+              <h2>{{ ev.t }}</h2>
+              <dl>
+                <div>
+                  <dt>Date</dt>
+                  <dd>{{ ev.date }}</dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd>{{ ev.when }}</dd>
+                </div>
+                <div>
+                  <dt>Where</dt>
+                  <dd>{{ ev.a }}</dd>
+                </div>
+                <div>
+                  <dt>Type</dt>
+                  <dd>{{ ev.kind }}</dd>
+                </div>
+              </dl>
+              <p class="note">Check with the organizer that it's still on before you ride out.</p>
+              <div class="acts">
+                <a class="btn dark" href="{{ ev.link }}">{{ ev.linkText }}</a><a class="btn line" href="{{ ev.dir }}">Get directions</a
+                ><a class="btn line" href="{{ ev.gcal }}">Save to Google Calendar</a>
+              </div>
+            </div>
+          </aside>
+        </div></sc-if
+      ><sc-if value="{{ menuOpen }}"
+        ><div class="mg" ref="{{ menuRef }}" role="dialog" aria-modal="true" aria-label="Menu">
+          <div class="mg-top">
+            <a href="index.html"><img src="assets/img/logo.png" alt="Adams Sport Chief home" /></a
+            ><button class="mb mg-x" onClick="{{ shutMenu }}">
+              <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M5 3.500l16 15M21 3.500l-16 15"></path></svg>Close
+            </button>
+          </div>
+          <div class="mg-s mg-s1">
+            <div class="mg-gl mg-art"><canvas aria-hidden="true"></canvas></div>
+            <a class="mg-c" href="events.html"
+              ><b>{{ soonCount }} events coming up</b
+              ><sc-for list="{{ soon }}" as="n"
+                ><span class="r"><time>{{ n.when }}</time>{{ n.t }}</span></sc-for
+              ></a
+            >
+          </div>
+          <div class="mg-s mg-s2" style="display: none">
+            <div class="mg-bk mg-art"><img src="assets/img/art.webp" alt="" /></div>
+            <a class="mg-c" href="build.html"><b>2024 Indian Sport Chief ICON</b><span>All 18 parts, with who makes them</span></a>
+          </div>
+          <div class="mg-s mg-s3 mg-dk" style="display: none">
+            <div class="mg-pl"></div>
+            <div class="mg-hl mg-art"><img src="assets/img/hjc.png" alt="" /></div>
+            <a class="mg-c" href="giveaways.html"><b>Next up: an HJC C71 helmet</b><span>Opens in 2027 with Law Tigers</span></a>
+          </div>
+          <div class="mg-s mg-s4 mg-dk" style="display: none">
+            <div class="mg-ph">
+              <span class="a mg-art"><img src="assets/img/engine.jpg" alt="" /></span
+              ><span class="b mg-art"><img src="assets/img/shock.jpg" alt="" /></span
+              ><span class="c mg-art"><img src="assets/img/rotor.jpg" alt="" /></span>
+            </div>
+            <a class="mg-c" href="https://www.instagram.com/adamssportchief/"
+              ><b>@adamssportchief</b><span>Follow the rides and the build</span></a
+            >
+          </div>
+          <nav class="mg-list" aria-label="All pages">
+            <a class="mg-n" href="events.html" style="font-stretch: 125%"><span>Events</span></a
+            ><a class="mg-n" href="build.html"><span>The build</span></a
+            ><a class="mg-n" href="giveaways.html"><span>Giveaways</span></a
+            ><a class="mg-n" href="https://www.instagram.com/adamssportchief/"><span>Instagram</span></a>
+          </nav>
+          <div class="mg-foot">
+            <a class="mg-add mg-up" href="https://tally.so/r/Z9aWoB">Add an event</a
+            ><a class="mg-up" href="https://www.facebook.com/61597069234727">Facebook</a
+            ><a class="mg-st mg-up" href="https://chwispystudio.com">Website by Chwispy Studio</a>
+          </div>
+        </div></sc-if
+      >
+    </template>
+  </body>
+</html>

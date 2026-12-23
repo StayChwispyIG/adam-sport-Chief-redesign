@@ -1,0 +1,17 @@
+{
+  "name": "adam-sport-chief-redesign",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/site.js --bundle --minify --target=es2022 --legal-comments=inline --outfile=assets/site.js",
+    "dev": "esbuild src/site.js --bundle --target=es2022 --outfile=assets/site.js --watch --servedir=."
+  },
+  "dependencies": {
+    "animejs": "^5.1.0",
+    "d3-geo": "^3.1.2",
+    "matter-js": "^0.20.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
